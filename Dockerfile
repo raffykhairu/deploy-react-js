@@ -1,20 +1,23 @@
-FROM node:22-bookworm-slim AS build
+# --- STAGE 1: Build Aplikasi React ---
+FROM node:22-alpine AS builder
+
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
-COPY ..
+
+COPY . .
 RUN npm run build
 
-FROM debian:bookworm-slim
 
-RUN apt-get update && \
-    apt-get install -y --no-install-recommends apache2 && \
-    a2enmod rewrite && \
-    apt-get clean && \
-    rm -rf /var/lib/apt/lists/*
+# --- STAGE 2: Production Server (Official Apache httpd) ---
+FROM httpd:2.4-bookworm
 
-RUN rm -rf /var/www/html/*
-COPY --from=build /app/dist /var/www/html
-EXPOSE 8080
+# Aktifkan mod_rewrite dan izinkan .htaccess (AllowOverride All) di httpd.conf
+RUN sed -i '/LoadModule rewrite_module/s/^#//g' /usr/local/apache2/conf/httpd.conf && \
+    sed -i 's/AllowOverride None/AllowOverride All/g' /usr/local/apache2/conf/httpd.conf
 
-CMD ["apache2ctl", "-D", "FOREGROUND"]
+# Salin hasil build React ke htdocs milik httpd
+# (Ubah '/app/dist' menjadi '/app/build' jika menggunakan Create React App)
+COPY --from=builder /app/dist/ /usr/local/apache2/htdocs/
+
+EXPOSE 80
