@@ -12,7 +12,7 @@ export const hotels = [
     originalPrice: 2300000,
     price: 1850000,
     facilities: ["Kolam renang", "Pantai", "WiFi gratis"],
-    image: "/src/assets/Amanjiwo.jpg",
+    image: "/images/Amanjiwo.jpg",
     recommendedRank: 1,
   },
   {
@@ -28,7 +28,7 @@ export const hotels = [
     originalPrice: 790000,
     price: 625000,
     facilities: ["Kolam renang", "Restoran", "WiFi gratis"],
-    image: "/src/assets/Nihi_Sumba.jpg",
+    image: "/images/Nihi_Sumba.jpg",
     recommendedRank: 2,
   },
   {
@@ -44,7 +44,7 @@ export const hotels = [
     originalPrice: 1750000,
     price: 1420000,
     facilities: ["Pemandangan", "Kolam renang", "Sarapan"],
-    image: "/src/assets/Hotel_Indonesia_Kempinski.jpg",
+    image: "/images/Hotel_Indonesia_Kempinski.jpg",
     recommendedRank: 3,
   },
   {
@@ -60,7 +60,7 @@ export const hotels = [
     originalPrice: 950000,
     price: 780000,
     facilities: ["Pusat kebugaran", "Restoran", "WiFi gratis"],
-    image: "/src/assets/Dream Vacation Starts Here.jpg",
+    image: "/images/Dream Vacation Starts Here.jpg",
     recommendedRank: 4,
   },
   {
@@ -77,6 +77,7 @@ export const hotels = [
     price: 2650000,
     facilities: ["Infinity pool", "Spa", "Sarapan"],
     image: "",
+
     recommendedRank: 5,
   },
   {
